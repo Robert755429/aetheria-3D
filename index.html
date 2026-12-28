@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Aetheria 3D — Mobile & Desktop</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <div id="vignetteOverlay" class="fx-overlay"></div>
+  <div id="grainOverlay" class="fx-overlay"></div>
+  <div id="motionBlurOverlay" class="fx-overlay"></div>
+  <div id="godRayOverlay" class="fx-overlay"></div>
+
+  <div id="hudTop">
+    <div class="stat-pill"><span class="icon">✦</span><span id="scoreText">0 / 12</span></div>
+    <div class="stat-pill"><span id="fpsText">60 FPS</span></div>
+    <button id="vfxToggleBtn" class="hud-btn">⚙️ VFX Lab</button>
+  </div>
+
+  <div id="startScreen">
+    <div class="start-card">
+      <h1>AETHERIA 3D</h1>
+      <p>Raccogli i 12 cristalli nel santuario e testa gli effetti grafici in tempo reale.</p>
+      <button id="playBtn" class="primary-btn">GIOCA ORA</button>
+      <div class="controls-hint">
+        <span>📱 Mobile: Joystick sinistro + Drag destro + Salta/Dash</span>
+        <span>💻 PC: WASD + Mouse + Spazio + Shift</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="winScreen" class="hidden">
+    <div class="start-card">
+      <h2>✨ Santuario Illuminato!</h2>
+      <p id="winTimeText">Tempo: 0.0s</p>
+      <button id="restartBtn" class="primary-btn">RIGIOCA</button>
+    </div>
+  </div>
+
+  <aside id="vfxPanel" class="hidden">
+    <div class="panel-header">
+      <h3>VFX Lab</h3>
+      <button id="closeVfxBtn" class="icon-btn">✕</button>
+    </div>
+    <div class="panel-section">
+      <h4>Interruttori (Prima / Dopo)</h4>
+      <div id="toggleList" class="toggle-list"></div>
+      <button id="soloLastBtn" class="secondary-btn">Isola ultimo effetto</button>
+    </div>
+    <div class="panel-section">
+      <h4>Profiler (lento → veloce)</h4>
+      <ul id="profilerList" class="profiler-list"></ul>
+    </div>
+  </aside>
+
+  <div id="touchControls">
+    <div id="joystickZone"><div id="joystickBase"><div id="joystickStick"></div></div></div>
+    <div id="actionButtons">
+      <button id="dashBtn" class="touch-btn">⚡</button>
+      <button id="jumpBtn" class="touch-btn jump">↑</button>
+    </div>
+  </div>
+
+  <!-- Moduli separati -->
+  <script src="js/config.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
