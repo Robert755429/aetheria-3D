@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: aetheria-3d-game
+    env: static
+    buildCommand: ""
+    staticPublishPath: .
